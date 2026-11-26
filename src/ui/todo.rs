@@ -1,9 +1,11 @@
 use ratatui::{
     prelude::*,
-    widgets::{Block, Paragraph},
+    widgets::{Block, List, ListDirection, Paragraph},
 };
 
-pub fn render(frame: &mut Frame) {
+use crate::state::app::App;
+
+pub fn render(frame: &mut Frame, state: &App) {
     let area = frame.area();
 
     // divide area into header,body,list
@@ -20,4 +22,16 @@ pub fn render(frame: &mut Frame) {
             .alignment(Alignment::Center)
             .block(Block::bordered());
     frame.render_widget(title, header);
+
+    // add a demo list in list
+    let items = ["Item 1", "Item 2", "Item 3"];
+    let item_list = List::new(items)
+        .block(Block::bordered().title("List"))
+        .style(Style::new().white())
+        .highlight_style(Style::new().italic())
+        .highlight_symbol(">>")
+        .repeat_highlight_symbol(true)
+        .direction(ListDirection::BottomToTop);
+
+    frame.render_widget(item_list, list);
 }

@@ -2,14 +2,24 @@ pub mod models;
 pub mod services;
 pub mod state;
 pub mod ui;
-use std::cell::RefCell;
-use std::rc::Rc;
 
-fn main() {
-    type SharedApp = Rc<RefCell<state::app::App>>;
+use crossterm::event::{self, Event, KeyCode};
+use std::io;
+
+fn main() -> io::Result<()> {
+    let mut state = state::app::App::default();
+
     ratatui::run(|terminal| {
         loop {
-            terminal.draw(ui::todo::render);
+            terminal.draw(|frame| ui::todo::render(frame, &state))?;
+
+            if let Event::Key(key) = event::read()? {
+                match key.code {
+                    KeyCode::Char('q') => break,
+                    _ => {}
+                }
+            }
         }
+        Ok(())
     })
 }
