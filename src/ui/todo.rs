@@ -32,6 +32,6 @@ pub fn render(frame: &mut Frame, state: &App) {
         .highlight_symbol(">>")
         .repeat_highlight_symbol(true)
         .direction(ListDirection::BottomToTop);
-
+    // render
     frame.render_widget(item_list, list);
 }
